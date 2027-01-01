@@ -1,0 +1,99 @@
+.mask-lab {
+  container-type: inline-size;
+  position: relative;
+  padding: clamp(10px, 2.5%, 18px);
+  color: #ebe8e0;
+  background: #0b0a10;
+  border: 1px solid #494055;
+  font: 14px/1.45 var(--sans, Arial, sans-serif);
+  text-align: left;
+  color-scheme: dark;
+}
+.mask-lab .ml-heading {
+  font-weight: 500;
+  font-size: clamp(16px, 4.5cqi, 21px);
+  letter-spacing: -.025em;
+  margin-bottom: 12px;
+}
+.mask-lab input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  clip-path: inset(50%);
+}
+.mask-lab input + label {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  margin: 0 6px 6px 0;
+  padding: 0 clamp(5px, 2.5cqi, 16px);
+  font: 500 clamp(11px, 3.1cqi, 14px)/1.3 var(--mono, Consolas, monospace);
+  color: #decafa;
+  background: #191420;
+  border: 1px solid #665377;
+  cursor: pointer;
+}
+.mask-lab label:hover {border-color: #c5f893}
+.mask-lab input:checked + label {
+  color: #0b0a10;
+  font-weight: 700;
+  background: #bc9cf1;
+  border-color: #bc9cf1;
+  box-shadow: inset 2px 2px #dfc9ff, inset -2px -2px #8067a8;
+}
+.mask-lab input:focus-visible + label {
+  outline: 2px solid #c5f893;
+  outline-offset: 2px;
+}
+.mask-lab .ml-panel {display: none}
+.mask-lab input[value="hit"]:checked ~ .ml-output .ml-hit,
+.mask-lab input[value="large"]:checked ~ .ml-output .ml-large,
+.mask-lab input[value="miss"]:checked ~ .ml-output .ml-miss {display: block}
+.mask-lab svg {display: block; width: 100%; height: auto; margin: 10px 0 12px}
+.mask-lab .ml-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  font-size: clamp(11px, 3cqi, 14px);
+  color: #ded8eb;
+}
+.mask-lab .ml-key span::before {
+  display: inline-block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: 0;
+  box-sizing: border-box;
+}
+.mask-lab .ml-key-0::before {background: #c5f893}
+.mask-lab .ml-key-1::before {background: repeating-linear-gradient(42deg,#ffb28c 0 3px,#803e41 3px 5px)}
+.mask-lab .ml-key-2::before {border: 2px solid #c6a1ff; border-radius: 50%}
+.mask-lab dl {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #35303d;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.45fr) 1fr 1fr;
+  gap: 7px;
+}
+.mask-lab dt {font-size: clamp(11px,3cqi,14px); color: #cdc7d6; font-weight: 400}
+.mask-lab dd {margin: 2px 0 0; color: #c5f893; font: 500 clamp(15px,4.7cqi,23px)/1.25 var(--mono, Consolas, monospace)}
+@media (pointer:coarse) {
+  .mask-lab input + label {min-height: 44px}
+}
+
+/* Standalone page */
+.ml-page {margin: 0; background: #100e17; color: #ebe8e0; font: 16px/1.45 Arial, sans-serif}
+.ml-page main {max-width: 700px; margin: 4vh auto; padding: 0 14px}
+.ml-page header {display: flex; justify-content: space-between; margin-bottom: 12px; color: #bc9cf1; font: 14px Consolas, monospace}
+.ml-page a {color: inherit; text-underline-offset: 4px}
+.ml-page h2 {margin: 24px 0 4px; font-size: 21px; font-weight: 500}
+.ml-page p {color: #c1bbca; font-size: 14px; margin: 4px 0 12px}
+.ml-page table {width: 100%; border-collapse: collapse; font-size: clamp(13px,3vw,16px)}
+.ml-page th,.ml-page td {font-weight: 400; border-bottom: 1px solid #494055; padding: 10px 4px; text-align: right}
+.ml-page th:first-child {text-align: left}
+.ml-page thead {color: #bc9cf1}
+.ml-page td {font-family: Consolas, monospace; color: #c5f893}

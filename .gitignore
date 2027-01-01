@@ -1,5 +1,9 @@
 brain_tumor_dataset/
 scripts/__pycache__/
+.ipynb_checkpoints/
+
+# Local MRI overlays
+reports/*/*_pred_*.png
 
 # models
 models/
